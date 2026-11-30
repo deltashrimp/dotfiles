@@ -28,7 +28,7 @@ banner "Checking dependencies"
 declare -A fallback_pkg=( [noctalia]=noctalia-git ) # name used if not in the repos
 
 missing=()
-for dep in niri noctalia; do
+for dep in niri noctalia fish; do
     command -v "$dep" >/dev/null 2>&1 || missing+=("$dep")
 done
 
@@ -86,7 +86,7 @@ if [ "${#missing[@]}" -gt 0 ]; then
     fi
 fi
 
-echo "Dependencies ok: niri, noctalia"
+echo "Dependencies ok: niri, noctalia, fish"
 
 # ----------------------------------------------------------------------
 # Dotfiles
@@ -125,7 +125,21 @@ copy_file() {
 }
 
 copy_dir ./niri "$config_dir/niri"
-copy_file ./noctalia/noctalia-config.toml "$config_dir/noctalia/noctalia-config.toml"
+copy_dir ./noctalia "$config_dir/noctalia"
+copy_dir ./fish "$config_dir/fish"
+chmod 600 "$config_dir/fish/fish_variables"
+
+# config.fish sources the CachyOS fish config. On systems without the
+# cachyos-fish-config package, install the bundled copy and point to it.
+cachy_sys="/usr/share/cachyos-fish-config/cachyos-config.fish"
+if [ ! -f "$cachy_sys" ]; then
+    cachy_local="$config_dir/fish/cachyos-config.fish"
+    copy_file ./cachyos-config.fish "$cachy_local"
+    sed -i "s|^source $cachy_sys\$|source $cachy_local|" "$config_dir/fish/config.fish"
+    # done.fish is part of the CachyOS package; only source it if present
+    sed -i 's|^source \(/usr/share/cachyos-fish-config/conf.d/done.fish\)$|test -f \1; and source \1|' "$cachy_local"
+    echo "cachyos-fish-config not found, using bundled copy"
+fi
 
 # Reload the config if niri is already running
 if niri msg version >/dev/null 2>&1; then

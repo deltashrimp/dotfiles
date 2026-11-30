@@ -5,9 +5,9 @@ binds {
     Mod+Return hotkey-overlay-title="Termi
     nal" 								{ spawn "ghostty"; }
     Mod+A repeat=false hotkey-overlay-title="Application Launcher" 			{ spawn-sh "noctalia msg panel-toggle launcher"; }
-    Mod+E hotkey-overlay-title="File Manager" 								{ spawn "nautilus"; }
+    Mod+E hotkey-overlay-title="File Manager" 								{ spawn "luciole"; }
     Mod+N hotkey-overlay-title="Obsidian" 									{ spawn "obsidian"; }
-    Mod+B hotkey-overlay-title="Zen Browser" 								{ spawn "zen"; }
+    Mod+B hotkey-overlay-title="Zen Browser" 								{ spawn "zen-browser"; }
     Mod+S hotkey-overlay-title="Zed" 										{ spawn "zeditor"; }
     Mod+Shift+Q hotkey-overlay-title="Power Menu" 							{ spawn-sh "noctalia msg panel-toggle session"; }
     Mod+Shift+E hotkey-overlay-title="Power Menu"							{ spawn-sh "noctalia msg panel-toggle liamwh/emoji-picker:compact"; }
@@ -18,8 +18,8 @@ binds {
     Mod+V hotkey-overlay-title="Clipboard Manager"                          { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+M hotkey-overlay-title="Task Manager"                               { spawn-sh "noctalia msg panel-toggle control-center system"; }
     Mod+Y hotkey-overlay-title="Browse Wallpapers"                          { spawn-sh "noctalia msg panel-toggle wallpaper"; }
-    Mod+Shift+Y hotkey-overlay-title="Browse Video Wallpapers"                          { spawn-sh "waypaper"; }
-    Mod+Alt+L hotkey-overlay-title="Lock Screen"                            { spawn-sh "noctalia msg session lock"; }
+    Mod+Shift+Y hotkey-overlay-title="Browse Video Wallpapers"              { spawn-sh "waypaper"; }
+    Mod+L hotkey-overlay-title="Lock Screen"                            	{ spawn-sh "noctalia msg session lock"; }
 
     // ───────── Media Controls ─────────
     XF86AudioRaiseVolume allow-when-locked=true                             { spawn-sh "noctalia msg volume-up 5"; }
