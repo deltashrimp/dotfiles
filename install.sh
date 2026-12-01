@@ -128,6 +128,7 @@ copy_dir ./niri "$config_dir/niri"
 copy_dir ./noctalia "$config_dir/noctalia"
 copy_dir ./fish "$config_dir/fish"
 copy_dir ./ghostty "$config_dir/ghostty"
+copy_dir ./wallpapers "$config_dir/../.wallpapers" # need to test this thing
 chmod 600 "$config_dir/fish/fish_variables"
 
 # config.fish sources the CachyOS fish config. On systems without the
