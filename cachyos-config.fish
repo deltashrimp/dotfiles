@@ -58,9 +58,9 @@ function history
     builtin history --show-time='%F %T ' $argv
 end
 
-function backup --argument filename
-    cp $filename $filename.bak
-end
+# function backup --argument filename
+#     cp $filename $filename.bak
+# end
 
 # Copy DIR1 DIR2
 function copy
@@ -76,7 +76,7 @@ end
 
 ## Useful aliases
 # Replace ls with eza
-alias ls='eza -al --color=always --group-directories-first --icons=always' # preferred listing
+alias ls='eza -al --color=always --group-directories-first --icons=always -T --level 1' # preferred listing
 
 # Common use
 alias grubup="sudo grub-mkconfig -o /boot/grub/grub.cfg"
@@ -92,7 +92,7 @@ alias egrep='egrep --color=auto'
 alias hw='hwinfo --short'                                   # Hardware Info
 alias big="expac -H M '%m\t%n' | sort -h | nl"              # Sort installed packages according to size in MB
 alias gitpkg='pacman -Q | grep -i "\-git" | wc -l'          # List amount of -git packages
-alias update='sudo pacman -Syu'
+alias update='sudo pacman -Syu --noconfirm'
 
 # Get fastest mirrors
 alias mirror="sudo cachyos-rate-mirrors"
